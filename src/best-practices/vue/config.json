@@ -1,0 +1,5 @@
+{
+  "accessibility": "https://github.com/vuejs/docs/blob/main/src/guide/best-practices/accessibility.md",
+  "performance": "https://github.com/vuejs/docs/blob/main/src/guide/best-practices/performance.md",
+  "style-guide": "https://github.com/vuejs/docs/blob/main/src/style-guide/index.md"
+}
