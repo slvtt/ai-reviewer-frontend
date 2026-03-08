@@ -76,6 +76,10 @@ GROQ_API_KEY=gsk_...
 
 Add to `.env` in the project root or export in `~/.zshrc`.
 
+## Example output
+
+See [examples/review-example.md](examples/review-example.md) for a sample review report.
+
 ## Build single binary
 
 ```bash
