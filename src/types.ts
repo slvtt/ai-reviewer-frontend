@@ -41,6 +41,7 @@ export interface ReviewConfig {
   skipPaths?: string[];
   outputDir?: string;
   autoSave?: boolean;
+  rulesUrl?: string;
   extraGuides?: string[];
 }
 

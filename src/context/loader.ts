@@ -1,8 +1,5 @@
 import type { ProjectContext, ReviewConfig } from "../types.ts";
 
-const DEFAULT_STYLE_GUIDE_URL =
-  "https://raw.githubusercontent.com/vuejs/docs/main/src/style-guide/index.md";
-
 const CONFIG_DEFAULTS: ReviewConfig = {
   model: "claude-sonnet-4-6",
   maxDiffLines: 3000,
@@ -47,17 +44,21 @@ async function loadConfig(cwd: string): Promise<ReviewConfig> {
   }
 }
 
-async function loadRules(cwd: string): Promise<string | undefined> {
+async function loadRules(cwd: string, rulesUrl?: string): Promise<string | undefined> {
   // Local rules take priority
   const local = await readFileIfExists(`${cwd}/.review/rules.md`);
   if (local) return local;
 
-  // Fallback to default Vue style guide
-  const remote = await fetchUrl(DEFAULT_STYLE_GUIDE_URL);
-  if (remote) {
-    console.log("[info] No .review/rules.md found, using Vue style guide as default.");
+  // Load remote rules only if explicitly set in config
+  if (rulesUrl) {
+    const remote = await fetchUrl(rulesUrl);
+    if (remote) {
+      console.log(`[info] No .review/rules.md found, using remote rules: ${rulesUrl}`);
+    }
+    return remote;
   }
-  return remote;
+
+  return undefined;
 }
 
 async function loadExtraGuides(urls: string[]): Promise<string | undefined> {
@@ -75,7 +76,7 @@ export async function loadContext(cwd: string = process.cwd()): Promise<ProjectC
 
   const [architecture, rules, extraGuides] = await Promise.all([
     readFileIfExists(`${cwd}/ARCHITECTURE.md`),
-    loadRules(cwd),
+    loadRules(cwd, config.rulesUrl),
     loadExtraGuides(config.extraGuides ?? []),
   ]);
 
